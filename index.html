@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="uk" data-lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOMA · Масажний салон — Чернівці</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;0,900;1,600&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#9DB58E;--gold2:#C7D8B6;--dark:#0B100D;--dark2:#131A15;--dark3:#1B241D;--light:#F1EFE6;--muted:#8C9988;--border:#2A342C}
+body{font-family:'Sora',sans-serif;background:var(--dark);color:var(--light);overflow-x:hidden}
+html{scroll-behavior:smooth}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--gold)}
+
+.preloader{position:fixed;inset:0;background:var(--dark);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+.preloader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.pl-logo{font-family:'Fraunces',serif;font-weight:700;font-size:30px;color:var(--light);margin-bottom:18px;opacity:0;animation:plFade .8s ease forwards .15s}
+.pl-logo em{font-style:italic;color:var(--gold)}
+.pl-bar{width:160px;height:1px;background:var(--border);position:relative;overflow:hidden}
+.pl-bar::after{content:'';position:absolute;inset:0;width:0;background:var(--gold);animation:plLoad 1.2s cubic-bezier(.65,0,.35,1) forwards .3s}
+@keyframes plFade{to{opacity:1}}
+@keyframes plLoad{to{width:100%}}
+
+.sprog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:950;width:0%;box-shadow:0 0 8px rgba(157,181,142,.6)}
+
+
+nav{padding:22px 56px;display:flex;justify-content:space-between;align-items:center;position:fixed;top:0;width:100%;z-index:900;transition:all .4s;background:transparent}
+nav.scrolled{padding:16px 56px;background:rgba(11,16,13,.96);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:24px;color:var(--light)}
+.logo em{font-style:italic;color:var(--gold)}
+.nav-links{display:flex;gap:38px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:12px;letter-spacing:1px;transition:color .25s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--light)}
+.nav-links a:hover::after{width:100%}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.burger span{width:22px;height:1.5px;background:var(--light);transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mmenu{display:none;position:fixed;inset:0;background:var(--dark);z-index:895;flex-direction:column;align-items:center;justify-content:center;gap:30px;transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.mmenu.open{transform:translateX(0)}
+.mmenu a{color:var(--light);text-decoration:none;font-family:'Fraunces',serif;font-size:28px;font-weight:600}
+
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.slideshow{position:absolute;inset:0;z-index:0}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center 30%;opacity:0;transition:opacity 1.8s ease}
+.slide.active{opacity:1}
+.overlay{position:absolute;inset:0;background:linear-gradient(100deg,rgba(11,16,13,.95) 0%,rgba(11,16,13,.68) 55%,rgba(11,16,13,.88) 100%)}
+.hl{padding:0 60px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.tag{font-family:'Sora',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.tag::before{content:'';width:30px;height:1px;background:var(--gold);box-shadow:0 0 6px rgba(157,181,142,.6)}
+.hero h1{font-family:'Fraunces',serif;font-weight:700;font-size:72px;line-height:1.03;margin-bottom:22px}
+.hero h1 em{font-style:italic;color:var(--gold);font-weight:600}
+.hero h1 .word{display:inline-block;overflow:hidden;vertical-align:top}
+.hero h1 .word span{display:inline-block;transform:translateY(105%);transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.hero h1 .word span.show{transform:translateY(0)}
+.hero-sub{font-size:15.5px;color:var(--muted);max-width:360px;line-height:1.8;margin-bottom:36px;opacity:0;transition:opacity .6s .55s;font-weight:300}
+.hero-sub.show{opacity:1}
+.hbtns{display:flex;gap:14px;opacity:0;transition:opacity .6s .7s}
+.hbtns.show{opacity:1}
+
+.btn{padding:15px 34px;border-radius:100px;font-family:'Sora',sans-serif;font-size:12px;font-weight:600;letter-spacing:.5px;text-decoration:none;display:inline-block;cursor:pointer;border:none;position:relative;overflow:hidden;transition:all .35s}
+.btn-gold{background:var(--gold);color:var(--dark)}
+.btn-gold::before{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
+.btn-gold:hover::before{left:140%;transition:left .55s ease}
+.btn-gold:hover{box-shadow:0 0 24px rgba(157,181,142,.55),0 8px 20px rgba(0,0,0,.4);transform:translateY(-2px)}
+.btn-line{background:transparent;color:var(--light);border:1px solid var(--border)}
+.btn-line:hover{border-color:var(--gold);color:var(--gold);box-shadow:0 0 16px rgba(157,181,142,.2)}
+.hr{position:relative;z-index:1}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat{padding:34px;text-align:center;border-right:1px solid var(--border);position:relative;overflow:hidden}
+.stat:last-child{border-right:none}
+.stat::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 100%,rgba(157,181,142,.08),transparent 70%);opacity:0;transition:opacity .4s}
+.stat:hover::before{opacity:1}
+.sn{font-family:'Fraunces',serif;font-weight:700;font-size:40px;color:var(--gold)}
+.sl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+.sh{text-align:center;margin-bottom:56px}
+.sh-idx{display:block;font-family:'Sora',sans-serif;font-size:11px;font-weight:700;letter-spacing:4px;color:var(--gold);opacity:.6;margin-bottom:8px}
+.sh h2{font-family:'Fraunces',serif;font-weight:700;font-size:44px}
+.sh h2 em{font-style:italic;color:var(--gold)}
+
+.ruler{max-width:900px;margin:0 auto;padding:36px 56px;display:flex;align-items:center}
+.ruler-line{flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--border) 0 6px,transparent 6px 18px);position:relative}
+.ruler-line::before,.ruler-line::after{content:'';position:absolute;top:-3px;width:2px;height:7px;background:var(--gold)}
+.ruler-line::before{left:0}.ruler-line::after{right:0}
+.ruler-mark{font-family:'Sora',sans-serif;font-size:10px;font-weight:600;letter-spacing:3px;color:var(--muted);padding:0 16px}
+
+.services{padding:90px 56px;background:var(--dark2);position:relative}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1080px;margin:0 auto}
+.sc{background:var(--dark3);border:1px solid var(--border);border-radius:14px;padding:32px 24px;transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden}
+.sc:hover{transform:translateY(-6px);border-color:rgba(157,181,142,.35);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.vfc{position:absolute;inset:0;pointer-events:none;z-index:2}
+.vfc::before,.vfc::after{content:'';position:absolute;width:14px;height:14px;border-color:var(--gold);opacity:0;transition:opacity .35s,width .35s,height .35s}
+.vfc::before{top:8px;left:8px;border-top:2px solid;border-left:2px solid}
+.vfc::after{bottom:8px;right:8px;border-bottom:2px solid;border-right:2px solid}
+.sc:hover .vfc::before,.sc:hover .vfc::after{opacity:1;width:20px;height:20px}
+.sc-icon{width:26px;height:26px;margin-bottom:16px}
+.sc-name{font-family:'Fraunces',serif;font-weight:700;font-size:21px;margin-bottom:10px}
+.sc-desc{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:18px}
+.sc-price{font-size:12px;color:var(--gold);font-weight:600;border-top:1px solid var(--border);padding-top:14px}
+
+.masters{padding:90px 56px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:920px;margin:0 auto}
+.mc{border:1px solid var(--border);border-radius:16px;padding:38px 26px;text-align:center;transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;background:var(--dark2)}
+.mc:hover{transform:translateY(-6px);border-color:rgba(157,181,142,.35);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.mghost{position:absolute;top:-10px;right:6px;font-family:'Fraunces',serif;font-size:88px;font-weight:900;color:rgba(255,255,255,.03);line-height:1;pointer-events:none;z-index:0}
+.ma{width:76px;height:76px;border-radius:50%;background:var(--dark3);border:1px solid var(--border);margin:0 auto 18px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;transition:border-color .3s}
+.mc:hover .ma{border-color:var(--gold)}
+.mn{font-family:'Fraunces',serif;font-weight:700;font-size:19px;position:relative;z-index:1}
+.ms{font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin:8px 0;position:relative;z-index:1}
+.me{font-size:12px;color:var(--muted);position:relative;z-index:1}
+
+.gallery{padding:90px 56px;background:var(--dark2)}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:920px;margin:0 auto}
+.gitem{aspect-ratio:1/1;overflow:hidden;cursor:pointer;position:relative;border-radius:10px}
+.gitem img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gitem:hover img{transform:scale(1.08)}
+.gitem::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .4s}
+.gitem:hover::after{transform:scaleX(1)}
+
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:1000;display:none;align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb img{max-width:88vw;max-height:88vh;border-radius:6px}
+.lb-close{position:fixed;top:24px;right:28px;width:42px;height:42px;border:1px solid var(--border);background:rgba(11,16,13,.85);color:var(--light);display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%}
+.lb-close:hover{border-color:var(--gold);color:var(--gold)}
+
+.testimonials{padding:90px 56px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:960px;margin:56px auto 0}
+.rev{background:var(--dark2);border:1px solid var(--border);border-radius:14px;padding:28px 24px;position:relative;transition:all .35s}
+.rev::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--gold);transition:height .4s;border-radius:14px 0 0 14px}
+.rev:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(0,0,0,.4)}
+.rev:hover::before{height:100%}
+.rev-stars{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:14px}
+.rev-text{font-size:13px;color:var(--muted);line-height:1.7;font-style:italic;margin-bottom:18px}
+.rev-author{display:flex;align-items:center;gap:12px}
+.rev-av{width:34px;height:34px;border-radius:50%;background:var(--dark3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;color:var(--gold);font-size:13px}
+.rev-name{font-size:13px;font-weight:600}
+
+.map-section{padding:0;max-width:920px;margin:70px auto 0;padding:0 56px}
+.map-wrap{position:relative;height:340px;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.map-wrap iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.1) brightness(.45) sepia(.2)}
+.map-tag{position:absolute;top:18px;left:18px;background:rgba(11,16,13,.92);border:1px solid var(--gold);padding:8px 18px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:1.5px;color:var(--gold);z-index:2;display:flex;align-items:center;gap:8px}
+.map-tag::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%}
+.map-corner{position:absolute;width:16px;height:16px;z-index:2}
+.map-corner-tl{top:10px;left:10px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);border-radius:8px 0 0 0}
+.map-corner-br{bottom:10px;right:10px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);border-radius:0 0 8px 0}
+
+.booking{padding:90px 56px}
+.bwrap{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;max-width:1000px;margin:0 auto}
+.binfo h2{font-family:'Fraunces',serif;font-weight:700;font-size:38px;margin-bottom:16px}
+.binfo h2 em{font-style:italic;color:var(--gold)}
+.binfo p{color:var(--muted);font-size:14px;line-height:1.7;max-width:300px}
+.clist{margin-top:24px;display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--muted)}
+.fwrap{background:var(--dark2);border:1px solid var(--border);border-radius:16px;padding:38px}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.fg input,.fg select{width:100%;border:1px solid var(--border);border-radius:10px;padding:12px 16px;background:var(--dark);color:var(--light);font-family:'Sora',sans-serif;font-size:14px;outline:none;transition:border-color .3s}
+.fg input:focus,.fg select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(157,181,142,.1)}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fbtn{width:100%;background:var(--gold);color:var(--dark);padding:15px;border:none;border-radius:100px;font-size:12px;font-weight:700;letter-spacing:1px;cursor:pointer;margin-top:6px;position:relative;overflow:hidden;transition:all .3s}
+.fbtn::before{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent)}
+.fbtn:hover::before{left:140%;transition:left .55s ease}
+.fbtn:hover{box-shadow:0 0 24px rgba(157,181,142,.5)}
+
+footer{padding:36px 56px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+footer a{color:var(--gold);text-decoration:none}
+
+.fade{opacity:0;transform:translateY(24px);filter:blur(3px);transition:opacity .55s,transform .55s,filter .55s}
+.fade.show{opacity:1;transform:translateY(0);filter:blur(0)}
+
+@media(max-width:900px){
+  nav{padding:16px 20px}
+  .nav-links{display:none}.burger{display:flex}.mmenu{display:flex}
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:90px}
+  .hl{padding:40px 24px}
+  .hero h1{font-size:48px}.hr{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .services,.masters,.gallery,.booking,.testimonials{padding:56px 20px}
+  .sgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .mgrid,.rgrid{grid-template-columns:1fr}
+  .bwrap{grid-template-columns:1fr;gap:32px}
+  footer{flex-direction:column;gap:10px;text-align:center}
+  .map-section{padding:0 20px}
+  .ruler{padding:24px 20px}
+}
+
+/* webbiz rounded corners */
+img,video{border-radius:inherit}
+.card,.service-card,.price-card,.review-card,.gallery-item,.feature-card,.team-card,.contact-card,.form-card,.booking-card,.faq-item,.accordion-item,.stat-card,.plan-card,.offer-card,.benefit-card,.master-card,.work-card,.tile,.box,.panel,.modal-content,.popup{border-radius:18px !important;overflow:hidden}
+button,.btn,.btn-primary,.btn-ghost,.btn-demo,.price-btn,.nav-btn,.cta-btn,.book-btn,a.button,input,select,textarea{border-radius:12px !important}
+.badge,.tag,.pill,.chip,.label{border-radius:999px !important}
+
+/* webbiz marquee */
+.wb-marquee{overflow:hidden;white-space:nowrap;border-top:1px solid var(--gold, #c8a96a);border-bottom:1px solid var(--gold, #c8a96a);padding:14px 0;background:rgba(0,0,0,.25);backdrop-filter:blur(4px);position:relative;z-index:5}
+.wb-marquee-track{display:inline-flex;align-items:center;gap:28px;animation:wbMarquee 28s linear infinite;will-change:transform}
+.wb-marquee:hover .wb-marquee-track{animation-play-state:paused}
+.wb-marquee-item{display:inline-flex;align-items:center;gap:28px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--gold, #e6c17a);opacity:1}
+.wb-marquee-dot{width:6px;height:6px;border-radius:50%;background:var(--gold, #e6c17a);opacity:.85;flex:0 0 auto}
+@keyframes wbMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:768px){.wb-marquee{padding:12px 0}.wb-marquee-item{font-size:12px;gap:18px}.wb-marquee-track{gap:18px}}
+@media (prefers-reduced-motion:reduce){.wb-marquee-track{animation:none}}
+
+/* webbiz rounded corners extra */
+.mcard,.gitem,.srow,.binfo,.fwrap,.review,.review-card,.faq-item,.accordion,.acc-item,.contact-card,.map-card,.price-item,.pkg,.card-item,.stat,.why-card,.svc,.svc-card,.masters .mcard,.gallery .gitem,.tcard,.plan,.p-card{border-radius:16px !important;overflow:hidden}
+.gitem img,.mcard img,.svc img,.gallery img{border-radius:16px !important}
+footer .fcols a, .footer-links a{border-radius:8px}
+
+/* webbiz extras: reviews / qa / map / full footer / gallery polish */
+.wb-extra h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,4vw,48px);letter-spacing:1px;margin-bottom:8px}
+.wb-extra .wb-sub{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:32px}
+.wb-reviews,.wb-faq,.wb-map{padding:80px 56px;background:var(--dark2);border-top:1px solid var(--border)}
+.wb-reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1100px;margin:0 auto}
+.wb-review{background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:16px;padding:24px;transition:transform .25s,border-color .25s}
+.wb-review:hover{transform:translateY(-4px);border-color:var(--gold)}
+.wb-review .stars{color:var(--gold);letter-spacing:2px;font-size:14px;margin-bottom:12px}
+.wb-review p{font-size:14px;line-height:1.7;color:var(--light)}
+.wb-review .who{margin-top:14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wb-faq-wrap{max-width:900px;margin:0 auto}
+.wb-faq details{background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:14px;margin-bottom:10px;padding:0 20px}
+.wb-faq summary{cursor:pointer;padding:20px 0;font-size:15px;font-weight:600;color:var(--light);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.wb-faq summary::-webkit-details-marker{display:none}
+.wb-faq summary::after{content:'+';color:var(--gold);font-size:20px;line-height:1}
+.wb-faq details[open] summary::after{content:'−'}
+.wb-faq .a{padding:0 0 20px;color:var(--muted);font-size:14px;line-height:1.75}
+.wb-map-wrap{max-width:1100px;margin:0 auto;border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.wb-map-wrap iframe{display:block;width:100%;height:380px;border:0;filter:grayscale(.25) contrast(1.05)}
+.wb-footer{padding:60px 56px 32px;background:var(--dark);border-top:1px solid var(--border)}
+.wb-footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px;max-width:1100px;margin:0 auto}
+.wb-footer h3{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;margin-bottom:10px;color:var(--light)}
+.wb-footer h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.wb-footer p,.wb-footer a{color:var(--muted);font-size:13px;line-height:1.9}
+.wb-footer a{display:block;text-decoration:none;transition:color .2s}
+.wb-footer a:hover{color:var(--gold)}
+.wb-bottom{max-width:1100px;margin:40px auto 0;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.gitem{position:relative}
+.gitem::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.28) 100%);pointer-events:none;border-radius:inherit}
+@media(max-width:900px){
+  .wb-reviews,.wb-faq,.wb-map{padding:60px 22px}
+  .wb-reviews-grid{grid-template-columns:1fr}
+  .wb-footer{padding:48px 22px 26px}
+  .wb-footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .wb-map-wrap iframe{height:300px}
+}
+@media(max-width:560px){.wb-footer-grid{grid-template-columns:1fr}}
+
+/* webbiz visible moving ribbon: pin it directly under the fixed nav */
+.wb-marquee,.marquee{position:fixed;top:70px;left:0;right:0;z-index:800;pointer-events:none;background:rgba(11,16,13,.86)!important;border-top:1px solid var(--gold)!important;border-bottom:1px solid var(--gold)!important;backdrop-filter:blur(8px)}
+.wb-marquee-item,.marquee-item{color:var(--gold)!important;opacity:1!important}
+.marquee-item{font-size:16px!important}
+@media(max-width:768px){.wb-marquee,.marquee{top:58px}}
+</style>
+</head>
+<body>
+<div class="preloader" id="preloader">
+  <div class="pl-logo">SOMA<em> Spa</em></div>
+  <div class="pl-bar"></div>
+</div>
+<div class="sprog" id="sprog"></div>
+
+<nav id="nav">
+  <div class="logo">SOMA<em> Spa</em></div>
+  <ul class="nav-links">
+    <li><a href="#services">Послуги</a></li>
+    <li><a href="#masters">Масажисти</a></li>
+    <li><a href="#gallery">Галерея</a></li>
+    <li><a href="#reviews">Відгуки</a></li>
+    <li><a href="#booking">Запис</a></li>
+  </ul>
+  <div class="burger" id="burger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mmenu" id="mmenu">
+  <a href="#services" onclick="closeMenu()">Послуги</a>
+  <a href="#masters" onclick="closeMenu()">Масажисти</a>
+  <a href="#gallery" onclick="closeMenu()">Галерея</a>
+  <a href="#reviews" onclick="closeMenu()">Відгуки</a>
+  <a href="#booking" onclick="closeMenu()">Запис</a>
+</div>
+
+<section class="hero">
+  <div class="slideshow" id="slideshow">
+    <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1600&q=75&auto=format&fit=crop')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1600&q=75&auto=format&fit=crop')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=1600&q=75&auto=format&fit=crop')"></div>
+<div class="overlay"></div>
+  </div>
+  <div class="hl">
+    <span class="tag">Масажний салон · Чернівці</span>
+    <h1>
+      <div class="word"><span>Тіло,</span></div> <div class="word"><span>що</span></div><br>
+      <div class="word"><span><em>дихає</em></span></div> <div class="word"><span>спокоєм</span></div>
+    </h1>
+    <p class="hero-sub" id="heroSub">Класичний, глибокотканинний та ароматичний масаж — щоб зняти напругу й повернути легкість.</p>
+    <div class="hbtns" id="heroBtns">
+      <a href="#booking" class="btn btn-gold">Записатись</a>
+      <a href="#services" class="btn btn-line">Прайс</a>
+    </div>
+  </div>
+  <div class="hr"></div>
+</section>
+
+<div class="wb-marquee" aria-hidden="true">
+  <div class="wb-marquee-track"><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Масаж</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Аромотерапія</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Спа-догляд</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>SOMA Spa</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Чернівці</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Запис онлайн</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Масаж</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Аромотерапія</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Спа-догляд</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>SOMA Spa</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Чернівці</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Запис онлайн</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Масаж</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Аромотерапія</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Спа-догляд</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>SOMA Spa</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Чернівці</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Запис онлайн</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Масаж</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Аромотерапія</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Спа-догляд</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>SOMA Spa</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Чернівці</span><span class="wb-marquee-item"><span class="wb-marquee-dot"></span>Запис онлайн</span></div>
+</div>
+
+
+<div class="stats">
+  <div class="stat"><div class="sn" data-count="2400" data-suffix="+" data-cms="stat_clients">0</div><div class="sl">Клієнтів</div></div>
+  <div class="stat"><div class="sn" data-count="12" data-suffix="" data-cms="stat_years">0</div><div class="sl">Років досвіду</div></div>
+  <div class="stat"><div class="sn wb-rating" data-cms="stat_rating">★★★★★</div><div class="sl">Google</div></div>
+  <div class="stat"><div class="sn" data-count="5" data-suffix="" data-cms="stat_masters">0</div><div class="sl">Масажистів</div></div>
+</div>
+
+<section class="services" id="services">
+  <div class="sh fade"><span class="sh-idx">01</span><h2>Наші <em>послуги</em></h2></div>
+  <div class="sgrid">
+    <div class="sc fade"><i class="vfc"></i>
+      <svg class="sc-icon" viewBox="0 0 32 32" fill="none"><path d="M12 3 H20 V8 H12 Z" fill="#9DB58E"/><path d="M14 8 H18 V11 H14 Z" fill="#9DB58E"/><path d="M10 11 H22 C23.5 11 24 12 24 13.5 V27 C24 28.5 23 29.5 21.5 29.5 H10.5 C9 29.5 8 28.5 8 27 V13.5 C8 12 8.5 11 10 11 Z" fill="#9DB58E"/><path d="M11 19 H21" stroke="#0B100D" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="sc-name" data-cms="srv_1_name">Класичний масаж</div>
+      <div class="sc-desc" data-cms="srv_1_desc">М'яка проробка м'язів, зняття втоми та напруги після робочого дня.</div>
+      <div class="sc-price" data-cms="price_1">від 500 грн</div>
+    </div>
+    <div class="sc fade"><i class="vfc"></i>
+      <svg class="sc-icon" viewBox="0 0 32 32" fill="none"><path d="M15 3 L17.6 12.4 L27 15 L17.6 17.6 L15 27 L12.4 17.6 L3 15 L12.4 12.4 Z" fill="#9DB58E"/><circle cx="25" cy="25" r="3" fill="#9DB58E"/></svg>
+      <div class="sc-name" data-cms="srv_2_name">Глибокотканинний</div>
+      <div class="sc-desc" data-cms="srv_2_desc">Інтенсивний вплив на глибокі шари м'язів і тригерні точки.</div>
+      <div class="sc-price" data-cms="price_2">від 700 грн</div>
+    </div>
+    <div class="sc fade"><i class="vfc"></i>
+      <svg class="sc-icon" viewBox="0 0 32 32" fill="none"><path d="M6 20 C6 14 9 10 13 10 C17 10 20 14 20 20 C20 24 17 27 13 27 C9 27 6 24 6 20Z" fill="#9DB58E"/><path d="M13 18 C13 12 16 8 20 8 C24 8 27 12 27 18 C27 22 24 25 20 25 C16 25 13 22 13 18Z" fill="#9DB58E" opacity=".72"/></svg>
+      <div class="sc-name" data-cms="srv_3_name">Ароматичний масаж</div>
+      <div class="sc-desc" data-cms="srv_3_desc">Масаж із натуральними оліями для розслаблення та спокійного сну.</div>
+      <div class="sc-price" data-cms="price_3">від 650 грн</div>
+    </div>
+    <div class="sc fade"><i class="vfc"></i>
+      <svg class="sc-icon" viewBox="0 0 32 32" fill="none"><path d="M16 4 C9 4 4 9 4 15 C4 21 9 26 15 26 C17 26 18 25 18 23 C18 22 19 21 20 21 H23 C26 21 28 19 28 16 C28 9 23 4 16 4Z" fill="#9DB58E"/><circle cx="10" cy="13" r="2" fill="#120C0A"/><circle cx="15" cy="10" r="2" fill="#120C0A"/><circle cx="21" cy="12" r="2" fill="#120C0A"/></svg>
+      <div class="sc-name" data-cms="srv_4_name">Спа-програма</div>
+      <div class="sc-desc" data-cms="srv_4_desc">Пілінг, обгортання та масаж в одному сеансі для повного відновлення.</div>
+      <div class="sc-price" data-cms="price_4">від 1200 грн</div>
+    </div>
+  </div>
+</section>
+
+<div class="ruler"><div class="ruler-line"></div><span class="ruler-mark">SOMA SPA</span><div class="ruler-line"></div></div>
+
+<section class="masters" id="masters">
+  <div class="sh fade"><span class="sh-idx">02</span><h2>Наші <em>масажисти</em></h2></div>
+  <div class="mgrid">
+    <div class="mc fade"><span class="mghost">01</span>
+      <div class="ma" style="position:relative;overflow:hidden"><img id="m1_photo" src="" alt="" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none"><svg id="m1_svg" width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M12 3 H20 V8 H12 Z" fill="#9DB58E"/><path d="M14 8 H18 V11 H14 Z" fill="#9DB58E"/><path d="M10 11 H22 C23.5 11 24 12 24 13.5 V27 C24 28.5 23 29.5 21.5 29.5 H10.5 C9 29.5 8 28.5 8 27 V13.5 C8 12 8.5 11 10 11 Z" fill="#9DB58E"/><path d="M11 19 H21" stroke="#0B100D" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="mn" data-cms="m1_name">Олена Марчук</div><div class="ms" data-cms="m1_role">Масажистка</div>
+      <div class="me" data-cms="m1_exp">Досвід 12 років · Класичний масаж</div>
+    </div>
+    <div class="mc fade"><span class="mghost">02</span>
+      <div class="ma" style="position:relative;overflow:hidden"><img id="m2_photo" src="" alt="" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none"><svg id="m2_svg" width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M5 28 L17 16 L20 19 L8 31 Z" fill="#9DB58E"/><path d="M17 16 L23 10 C24 9 26 9 27 10 L28 11 C29 12 29 14 28 15 L22 21 Z" fill="#9DB58E"/></svg></div>
+      <div class="mn" data-cms="m2_name">Ігор Гнатюк</div><div class="ms" data-cms="m2_role">Масажист</div>
+      <div class="me" data-cms="m2_exp">Досвід 9 років · Спортивний масаж</div>
+    </div>
+    <div class="mc fade"><span class="mghost">03</span>
+      <div class="ma" style="position:relative;overflow:hidden"><img id="m3_photo" src="" alt="" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none"><svg id="m3_svg" width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="4" fill="#9DB58E"/><circle cx="10" cy="15" r="4" fill="#9DB58E"/><circle cx="22" cy="15" r="4" fill="#9DB58E"/><circle cx="16" cy="20" r="4" fill="#9DB58E"/><circle cx="16" cy="15" r="3" fill="#120C0A"/></svg></div>
+      <div class="mn" data-cms="m3_name">Наталія Бучко</div><div class="ms" data-cms="m3_role">Спа-терапевт</div>
+      <div class="me" data-cms="m3_exp">Досвід 7 років · Аромотерапія</div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="sh fade"><span class="sh-idx">03</span><h2>Атмосфера <em>спокою</em></h2></div>
+  <div class="ggrid" id="ggrid"></div>
+</section>
+
+<div class="lb" id="lb">
+  <img id="lbImg" src="" alt="">
+  <div class="lb-close" id="lbClose">✕</div>
+</div>
+
+<section class="testimonials" id="reviews">
+  <div class="sh fade"><span class="sh-idx">04</span><h2>Що кажуть <em>клієнти</em></h2></div>
+  <div class="rgrid">
+    <div class="rev fade">
+      <div class="rev-stars" data-cms="rev1_stars">★★★★★</div>
+      <div class="rev-text" data-cms="rev1_text">«Після сеансу наче зняли кілька кілограмів напруги. Дуже делікатна Олена, рекомендую.»</div>
+      <div class="rev-author"><div class="rev-av" data-cms="rev1_initial">М</div><div class="rev-name" data-cms="rev1_name">Марія К.</div></div>
+    </div>
+    <div class="rev fade">
+      <div class="rev-stars" data-cms="rev2_stars">★★★★★</div>
+      <div class="rev-text" data-cms="rev2_text">«Затишний кабінет, приємний аромат і жодного поспіху. Найкращий масаж у Чернівцях.»</div>
+      <div class="rev-author"><div class="rev-av" data-cms="rev2_initial">А</div><div class="rev-name" data-cms="rev2_name">Андрій Т.</div></div>
+    </div>
+    <div class="rev fade">
+      <div class="rev-stars" data-cms="rev3_stars">★★★★★</div>
+      <div class="rev-text" data-cms="rev3_text">«Замовила спа-програму перед весіллям — шкіра й настрій просто ідеальні.»</div>
+      <div class="rev-author"><div class="rev-av" data-cms="rev3_initial">Ю</div><div class="rev-name" data-cms="rev3_name">Юлія М.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="map-section" id="map">
+  <div class="map-wrap">
+    <div class="map-tag">Як нас знайти</div>
+    <div class="map-corner map-corner-tl"></div>
+    <div class="map-corner map-corner-br"></div>
+    <iframe id="mapFrame" src="https://www.google.com/maps?q=вул.+Головна+1+Чернівці&output=embed" loading="lazy"></iframe>
+  </div>
+</div>
+
+<section class="booking" id="booking">
+  <div class="bwrap">
+    <div class="binfo fade">
+      <h2>Запишись до <em>нас</em></h2>
+      <p>Заповни форму і ми підтвердимо час протягом 5 хвилин.</p>
+      <div class="clist">
+        <div data-cms="address">вул. Головна, 1, Чернівці</div>
+        <div data-cms="phone">+380 XX XXX XXXX</div>
+        <div data-cms="hours">Пн–Сб 9:00–20:00 · Нд 10:00–18:00</div>
+      </div>
+    </div>
+    <div class="fwrap fade">
+      <form id="f" onsubmit="submitForm(event)">
+        <div class="fr2">
+          <div class="fg"><label>Ім'я *</label><input type="text" required placeholder="Андрій"></div>
+          <div class="fg"><label>Телефон *</label><input type="tel" required placeholder="+380"></div>
+        </div>
+        <div class="fg"><label>Послуга *</label>
+          <select required>
+            <option value="">Обери...</option>
+            <option>Класичний масаж</option>
+            <option>Глибокотканинний масаж</option>
+            <option>Ароматичний масаж</option>
+            <option>Спа-програма</option>
+          </select>
+        </div>
+        <button type="submit" class="fbtn">Записатись →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="wb-extra wb-faq" id="faq">
+  <h2>Питання та відповіді</h2>
+  <div class="wb-sub">Коротко про головне — перед тим, як записатися.</div>
+  <div class="wb-faq-wrap">
+    <details><summary>Як записатися?</summary><div class="a">Залиш заявку у формі на сайті — ми підтвердимо зручний час у месенджері.</div></details>
+    <details><summary>Де ви знаходитеся?</summary><div class="a">Чернівці. Точну локацію та маршрут можна подивитися на карті нижче.</div></details>
+    <details><summary>Чи потрібно готуватися до сеансу?</summary><div class="a">Нічого складного: рекомендуємо прийти за 10 хвилин і не переїдати перед масажем.</div></details>
+    <details><summary>Як дізнатися про ціни?</summary><div class="a">Актуальні ціни та програми є у розділі «Послуги», а деталі уточнимо у чаті.</div></details>
+  </div>
+</section>
+<footer class="wb-footer">
+  <div class="wb-footer-grid">
+    <div>
+      <h3>SOMA Spa</h3>
+      <p>масаж · Чернівці<br/>Запис онлайн через сайт або месенджер.<br/>Відповідаємо швидко, працюємо делікатно.</p>
+    </div>
+    <div><h4>Навігація</h4><a href="#services">Послуги</a><a href="#masters">Масажисти</a><a href="#gallery">Галерея</a><a href="#reviews">Відгуки</a><a href="#faq">Q&A</a><a href="#map">Карта</a><a href="#booking">Запис</a></div>
+    <div><h4>Контакти</h4><span data-cms="phone">+380 XX XXX XXXX</span><br/><span data-cms="address">вул. Головна, 1, Чернівці</span><br/><span data-cms="hours">Пн–Сб 9:00–20:00 · Нд 10:00–18:00</span></div>
+    <div><h4>Соцмережі</h4><a href="#" id="footerIg">Instagram</a><a href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a><a href="tel:+380">Зателефонувати</a></div>
+  </div>
+  <div class="wb-bottom"><span>© SOMA Spa · Чернівці</span><span>Сайт зроблено з турботою про деталі</span></div>
+</footer>
+
+<script>
+(function(){
+  const pl=document.getElementById('preloader');
+  window.addEventListener('load',()=>{setTimeout(()=>pl.classList.add('hide'),1200)});
+})();
+
+(function(){
+  const slides=document.querySelectorAll('.slide');
+  let cur=0;
+  setInterval(()=>{slides[cur].classList.remove('active');cur=(cur+1)%slides.length;slides[cur].classList.add('active')},5000);
+})();
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);
+  const docH=document.body.scrollHeight-window.innerHeight;
+  const prog=docH>0?(window.scrollY/docH)*100:0;
+  document.getElementById('sprog').style.width=prog+'%';
+},{passive:true});
+function toggleMenu(){document.getElementById('burger').classList.toggle('open');document.getElementById('mmenu').classList.toggle('open')}
+function closeMenu(){document.getElementById('burger').classList.remove('open');document.getElementById('mmenu').classList.remove('open')}
+
+setTimeout(()=>{
+  document.querySelectorAll('.word span').forEach((w,i)=>setTimeout(()=>w.classList.add('show'),i*130));
+  document.getElementById('heroSub').classList.add('show');
+  document.getElementById('heroBtns').classList.add('show');
+},200);
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}});
+},{threshold:.1});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+
+const cobs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,target=parseFloat(el.dataset.count),suffix=el.dataset.suffix||'',isFloat=target%1!==0;
+    let f=0;const steps=50;
+    const t=setInterval(()=>{f++;const p=f/steps;const v=target*p;el.textContent=(isFloat?v.toFixed(1):Math.round(v))+suffix;if(f>=steps){clearInterval(t);el.textContent=(isFloat?target.toFixed(1):target)+suffix}},25);
+    cobs.unobserve(el);
+  });
+},{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cobs.observe(el));
+
+const DEFAULT_IMGS=[
+    'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=75&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=800&q=75&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1596178065887-1198b6148b2b?w=800&q=75&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&q=75&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1552693673-1bf958298935?w=800&q=75&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=75&auto=format&fit=crop'
+  ];
+function renderGallery(urls,fulls){
+  const grid=document.getElementById('ggrid');if(!grid)return;
+  const f=fulls||urls;
+  grid.innerHTML=urls.map((u,i)=>`<div class="gitem" data-src="${f[i]}"><img src="${u}" loading="lazy"></div>`).join('');
+}
+async function buildGallery(folderUrl){
+  if(!folderUrl||!folderUrl.includes('drive.google.com')){renderGallery(DEFAULT_IMGS);return;}
+  const match=String(folderUrl).match(/[-\w]{25,}/);
+  if(!match){renderGallery(DEFAULT_IMGS);return;}
+  try{
+    const r=await fetch(SCRIPT_URL+'?mode=gallery&folder='+match[0]+'&nocache='+Date.now());
+    const d=await r.json();
+    if(d.thumbs&&d.thumbs.length>0){renderGallery(d.thumbs,d.fulls);}else{renderGallery(DEFAULT_IMGS);}
+  }catch(e){renderGallery(DEFAULT_IMGS);}
+}
+renderGallery(DEFAULT_IMGS);
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+document.getElementById('ggrid').addEventListener('click',e=>{const it=e.target.closest('.gitem');if(it){lbImg.src=it.dataset.src;lb.classList.add('open')}});
+document.getElementById('lbClose').addEventListener('click',()=>lb.classList.remove('open'));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+
+/* ── CMS — автооновлення кожні 60 секунд ── */
+const SCRIPT_URL=''; /* Google Script CMS не використовується — контент статичний/Supabase */
+async function loadCMS(){
+  if(!SCRIPT_URL||SCRIPT_URL.includes('ВСТАВИТИ'))return;
+  try{
+    const r=await fetch(SCRIPT_URL+'?mode=cms&nocache='+Date.now());
+    const d=await r.json();
+    const set=(key,val)=>document.querySelectorAll('[data-cms="'+key+'"]').forEach(el=>el.textContent=val);
+
+    if(d.phone)set('phone',d.phone);
+    if(d.address)set('address',d.address);
+    if(d.hours)set('hours',d.hours);
+    if(d.price_1)set('price_1','від '+d.price_1+' грн');
+    if(d.price_2)set('price_2','від '+d.price_2+' грн');
+    if(d.price_3)set('price_3','від '+d.price_3+' грн');
+    if(d.price_4)set('price_4','від '+d.price_4+' грн/ніготь');
+    if(d.price_5)set('price_4','від '+d.price_5+' грн');
+    if(d.price_6)set('price_4','від '+d.price_6+' грн');
+    const setCount=(key,val,sfx)=>{const el=document.querySelector('[data-cms="'+key+'"]');if(el&&val){el.dataset.count=parseFloat(val);el.dataset.suffix=sfx;el.textContent=val+sfx}};
+    setCount('stat_clients',d.stat_clients,'+');
+    setCount('stat_years',d.stat_years,'');
+    ['1','2','3'].forEach(n=>{
+      if(d['m'+n+'_name'])set('m'+n+'_name',d['m'+n+'_name']);
+      if(d['m'+n+'_role'])set('m'+n+'_role',d['m'+n+'_role']);
+      if(d['m'+n+'_exp'])set('m'+n+'_exp',d['m'+n+'_exp']);
+      if(d['m'+n+'_photo']&&d['m'+n+'_photo'].startsWith('http')){
+        const img=document.getElementById('m'+n+'_photo'),svg=document.getElementById('m'+n+'_svg');
+        if(img){img.src=d['m'+n+'_photo'];img.style.display='block';if(svg)svg.style.display='none'}
+      }
+    });
+    if(d.instagram){const ig=document.getElementById('footerIg');if(ig){ig.href='https://instagram.com/'+String(d.instagram).replace(/^@/,'');ig.textContent=d.instagram}}
+
+  }catch(err){console.log('CMS not loaded',err)}
+}
+loadCMS();setInterval(loadCMS,60000);
+
+/* ── FORM — реальна відправка на Apps Script (Sheets + Email + Telegram) ── */
+async function submitForm(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('button[type="submit"]');
+  const originalText=btn.textContent;
+  btn.textContent='...';btn.disabled=true;
+  const data={
+    name:e.target.querySelector('input[type="text"]').value,
+    phone:e.target.querySelector('input[type="tel"]').value,
+    service:e.target.querySelector('select').value
+  };
+  try{
+    await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});
+    btn.textContent='Надіслано ✓';
+  }catch(err){
+    btn.textContent=originalText;btn.disabled=false;
+    alert('Помилка відправки. Спробуйте ще раз.');
+  }
+}
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   WEBBIZ UPDATE 2027 — Telegram leads (час Київ) + галерея
+   ═══════════════════════════════════════════════════════════════ */
+(function(){
+  const LEAD_URL='https://nezwnbahwggmeaxlypwm.functions.supabase.co/lead';
+  const KEY='sb_publishable_VMdCovSikt7GZa5SVHpsjQ_nya7NX0C';
+  const SITE='massage_standart';
+  const EMOJI='💆';
+  const SB='https://nezwnbahwggmeaxlypwm.supabase.co';
+  const DEFAULTS=[
+    'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&q=75&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=600&q=75&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1596178065887-1198b6148b2b?w=600&q=75&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=75&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1552693673-1bf958298935?w=600&q=75&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=75&auto=format&fit=crop'
+  ];
+  const SLOT_COUNT=6;
+
+  try{
+    if(!document.getElementById('wb-empty-style')){
+      const st=document.createElement('style');st.id='wb-empty-style';
+      st.textContent='.gitem.empty,.gallery-item.empty,.hg-item.empty{background:rgba(255,255,255,.035);border:1px dashed rgba(255,255,255,.18);cursor:default;box-shadow:none}';
+      document.head.appendChild(st);
+    }
+  }catch(e){}
+
+  function grid(){
+    return document.getElementById('ggrid')
+        || document.getElementById('galleryGrid')
+        || document.getElementById('hgTrack');
+  }
+  function itemClass(g){
+    if(!g)return 'gitem';
+    if(g.id==='ggrid')return 'gitem';
+    if(g.id==='hgTrack')return 'hg-item';
+    return 'gallery-item';
+  }
+  function render(urls){
+    const g=grid();if(!g)return;
+    const cls=itemClass(g),cells=[];
+    for(let i=0;i<SLOT_COUNT;i++){
+      const u=urls[i];
+      cells.push(u?`<div class="${cls}" data-src="${u}"><img src="${u}" loading="lazy" alt="${i+1}"></div>`:`<div class="${cls} empty"></div>`);
+    }
+    for(let i=SLOT_COUNT;i<urls.length;i++){
+      const u=urls[i];if(u)cells.push(`<div class="${cls}" data-src="${u}"><img src="${u}" loading="lazy" alt="${i+1}"></div>`);
+    }
+    g.innerHTML=cells.join('');
+    if(g.id==='hgTrack'&&typeof window.initHorizontalGallery==='function'){
+      try{window.initHorizontalGallery()}catch(e){}
+    }
+    if(typeof window.__wbSlides==='function'){try{window.__wbSlides(urls)}catch(e){}}
+  }
+  render(DEFAULTS);
+
+  let last='';
+  async function refresh(){
+    try{
+      const r=await fetch(SB+'/rest/v1/gallery_photos?select=url,replaces_default&site_id=eq.'+encodeURIComponent(SITE)+'&order=sort_order.asc&limit=100',{
+        headers:{'apikey':KEY,'Authorization':'Bearer '+KEY},cache:'no-store'
+      });
+      if(!r.ok)return;
+      const d=await r.json();
+      const slots={},extra=[];
+      (d||[]).forEach(x=>{
+        if(!x||typeof x.url!=='string'||!x.url.startsWith('http'))return;
+        const n=parseInt(x.replaces_default,10);
+        if(n>=1&&n<=SLOT_COUNT)slots[n]=x.url;else extra.push(x.url);
+      });
+      const base=[];
+      for(let i=0;i<SLOT_COUNT;i++)base.push(slots[i+1]||DEFAULTS[i]||'');
+      const urls=base.concat(extra);
+      const sig=urls.join('|');if(sig===last)return;last=sig;render(urls);
+    }catch(e){}
+  }
+  refresh();setInterval(refresh,15000);
+
+  /* старі функції Google Drive більше не перезаписують галерею */
+  window.buildGallery=function(){};
+  window.loadGallery=function(){};
+  window.__wb={render:render,refresh:refresh,site:SITE,defaults:DEFAULTS}; /* для перевірки */
+
+  /* ── Форма → Edge Function lead → Telegram ── */
+  window.submitForm=async function(e){
+    e.preventDefault();
+    const f=e.target;
+    const btn=f.querySelector('button[type="submit"]')||document.getElementById('submitBtn')||document.getElementById('btn');
+    const oldText=btn?btn.textContent:'';
+    if(btn){btn.textContent='...';btn.disabled=true}
+    const val=id=>{const el=f.querySelector('#'+id)||document.getElementById(id);return el?String(el.value||'').trim():''};
+    const byType=t=>{const el=f.querySelector('input[type="'+t+'"]');return el?String(el.value||'').trim():''};
+    const name=val('name')||byType('text');
+    const phone=val('phone')||byType('tel');
+    const parts=[val('plan'),val('master'),val('service'),val('comment')].filter(Boolean);
+    if(!parts.length){const sel=f.querySelector('select');if(sel&&sel.value)parts.push(sel.value)}
+    const data={site_id:SITE,emoji:EMOJI,name:name,phone:phone,service:parts.join(' | ')};
+    let ok=false;
+    try{
+      const r=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+KEY},body:JSON.stringify(data)});
+      const j=await r.json();ok=!!j.ok;
+    }catch(err){}
+    if(ok){
+      for(const id of ['ok','successMessage','success']){
+        const box=document.getElementById(id);
+        if(box){box.style.display='block';f.style.display='none';break}
+      }
+      if(btn){btn.textContent='Надіслано ✓';btn.disabled=false}
+    }else{
+      if(btn){btn.textContent='Помилка — спробуйте ще раз';btn.disabled=false}
+      else alert('Помилка відправки. Спробуйте ще раз.');
+    }
+  };
+})();
+</script>
+
+<script>
+/* WEBBIZ UPDATE 2027 — слайдшоу синхронізоване з галереєю */
+(function(){
+  var css='#slideshow > .slide{display:none !important}'+
+    '.wb-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;'+
+    'transition:opacity 1.8s ease-in-out;will-change:opacity}'+
+    '.wb-slide.active{opacity:1}'+
+    '#dots{display:none !important}'+
+    '#wb-slide-dots{position:absolute;bottom:28px;left:60px;display:flex;gap:8px;z-index:10}'+
+    '.wb-sdot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);'+
+    'cursor:pointer;transition:background .3s}'+
+    '.wb-sdot.active{background:#fff}'+
+    '@media(max-width:700px){#wb-slide-dots{left:20px}}';
+  try{
+    if(!document.getElementById('wb-slide-style')){
+      var st=document.createElement('style');st.id='wb-slide-style';st.textContent=css;
+      document.head.appendChild(st);
+    }
+  }catch(e){}
+
+  var timer=null, cur=0, slides=[];
+  function go(n){
+    if(!slides.length)return;
+    slides[cur].classList.remove('active');
+    var dots=document.getElementById('wb-slide-dots');
+    if(dots&&dots.children[cur])dots.children[cur].classList.remove('active');
+    cur=(n+slides.length)%slides.length;
+    slides[cur].classList.add('active');
+    if(dots&&dots.children[cur])dots.children[cur].classList.add('active');
+    clearInterval(timer);
+    timer=setInterval(function(){go(cur+1)},5200);
+  }
+  window.__wbSlides=function(urls){
+    var wrap=document.getElementById('slideshow');
+    if(!wrap)return;
+    var imgs=(urls||[]).filter(function(u){return typeof u==='string'&&u.indexOf('http')===0});
+    wrap.querySelectorAll('.wb-slide').forEach(function(n){n.remove()});
+    var oldDots=document.getElementById('wb-slide-dots');if(oldDots)oldDots.remove();
+    if(!imgs.length){slides=[];cur=0;clearInterval(timer);return}
+    var frag=document.createDocumentFragment();
+    imgs.forEach(function(u,i){
+      var d=document.createElement('div');
+      d.className='wb-slide'+(i===0?' active':'');
+      d.style.backgroundImage="url('"+u.replace(/'/g,'%27')+"')";
+      frag.appendChild(d);
+    });
+    var overlay=wrap.querySelector('.slideshow-overlay');
+    wrap.insertBefore(frag,overlay||null);
+    slides=Array.prototype.slice.call(wrap.querySelectorAll('.wb-slide'));
+    cur=0;
+    var host=document.getElementById('dots');
+    if(host){
+      var d=document.createElement('div');d.id='wb-slide-dots';
+      imgs.forEach(function(_,i){
+        var b=document.createElement('div');
+        b.className='wb-sdot'+(i===0?' active':'');
+        b.addEventListener('click',function(){go(i)});
+        d.appendChild(b);
+      });
+      (host.parentNode||document.body).appendChild(d);
+    }
+    clearInterval(timer);
+    if(slides.length>1)timer=setInterval(function(){go(cur+1)},5200);
+  };
+  if(window.__wb&&window.__wb.defaults){
+    try{window.__wbSlides(window.__wb.defaults)}catch(e){}
+  }
+})();
+</script>
+<!-- WEBBIZ STAFF SYNC -->
+<script>
+(function(){
+  const SB='https://nezwnbahwggmeaxlypwm.supabase.co';
+  const KEY='sb_publishable_VMdCovSikt7GZa5SVHpsjQ_nya7NX0C';
+  const SITE='massage_standart';
+  function apply(){
+    fetch(SB+'/rest/v1/staff_photos?select=slot,url&site_id=eq.'+encodeURIComponent(SITE)+'&limit=10',{
+      headers:{'apikey':KEY,'Authorization':'Bearer '+KEY},cache:'no-store'
+    }).then(function(r){return r.ok?r.json():[]}).then(function(rows){
+      rows=rows||[];
+      rows.forEach(function(row){
+        var n=Number(row.slot);
+        var img=document.getElementById('m'+n+'_photo');
+        var svg=document.getElementById('m'+n+'_svg');
+        if(img&&row.url){
+          img.dataset.wbStaff='1';
+          if(img.getAttribute('src')!==row.url)img.src=row.url;
+          img.style.display='block';
+          if(svg)svg.style.display='none';
+        }
+      });
+      for(var n=1;n<=3;n++){
+        var has=rows.some(function(r){return Number(r.slot)===n});
+        if(has)continue;
+        var img=document.getElementById('m'+n+'_photo');
+        var svg=document.getElementById('m'+n+'_svg');
+        if(img&&img.dataset.wbStaff==='1'){
+          img.style.display='none';
+          if(svg)svg.style.display='';
+        }
+      }
+    }).catch(function(){});
+  }
+  apply();
+  setInterval(apply,15000);
+})();
+</script>
+<!-- WEBBIZ RESPONSIVE 2026 -->
+<style>
+/* iOS: clip не створює scroll-контейнер — sticky-бритва працює на телефоні */
+@supports (overflow-x: clip){ html,body{overflow-x:clip} }
+html,body{max-width:100%}
+img,svg,video,canvas{max-width:100%}
+
+/* Рейтинг завжди 5 зірок і влізає на найвузьчий екран */
+[data-cms="stat_rating"]{font-size:clamp(13px,3.4vw,26px)!important;letter-spacing:1px!important;white-space:nowrap!important;line-height:1.05!important}
+
+/* Горизонтальна галерея не розтягує сторінку */
+.hg-viewport,.hg-track,.marquee-track{max-width:100vw}
+
+/* default-плашки, які своєю шириною ламають 320px */
+.ficon,.hl{max-width:100%;overflow:hidden}
+
+@media(max-width:600px){
+  .hero,.hero-content,.razor-hero-content,.container,.wrap{padding-left:18px!important;padding-right:18px!important}
+  .hero h1,#heroTitle,.hero-title,.hero .htitle{font-size:clamp(30px,9.4vw,52px)!important;line-height:1.04!important;overflow-wrap:anywhere}
+  .sh h2,.section-title h2,.sh2 h2{font-size:clamp(25px,7.6vw,38px)!important}
+  .hero-sub{max-width:100%!important;font-size:14px!important}
+  .stats{grid-template-columns:1fr 1fr!important}
+  .sgrid,.sc-grid,.gallery-grid,.cards-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  .sc,.mc,.card{padding:22px 15px!important;min-width:0!important}
+  nav,.nav{padding-left:18px!important;padding-right:18px!important}
+  nav.scrolled{padding-left:18px!important;padding-right:18px!important}
+  .nav-links{display:none!important}
+  .burger{display:flex!important}
+}
+@media(max-width:380px){
+  .hero h1,#heroTitle,.hero-title,.hero .htitle{font-size:clamp(27px,9vw,42px)!important}
+  .sgrid,.sc-grid,.gallery-grid,.cards-grid{grid-template-columns:1fr!important;gap:9px!important}
+  .sc,.mc,.card{padding:18px 14px!important}
+  .stats .sn{font-size:24px!important}
+  .stats .sl{font-size:9px!important;letter-spacing:1px!important}
+}
+</style>
+<script>
+/* Рейтинг не залежить від дати в Google-таблиці — завжди 5 зірок */
+(function(){
+  function lock(){
+    document.querySelectorAll('[data-cms="stat_rating"]').forEach(function(el){
+      if(el.textContent.trim()!=='\u2605\u2605\u2605\u2605\u2605'){
+        el.removeAttribute('data-count');
+        el.removeAttribute('data-suffix');
+        el.textContent='\u2605\u2605\u2605\u2605\u2605';
+      }
+    });
+  }
+  lock();
+  setInterval(lock,1500);
+})();
+</script>
+</body>
+</html>
