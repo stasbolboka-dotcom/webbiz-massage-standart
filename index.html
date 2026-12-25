@@ -586,7 +586,7 @@ async function submitForm(e){
   };
   try{
     await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});
-    btn.textContent='Надіслано ✓';
+    btn.textContent='Ваша заявка прийнята! Скоро зв\'яжемося або зателефонуємо ✓';
   }catch(err){
     btn.textContent=originalText;btn.disabled=false;
     alert('Помилка відправки. Спробуйте ще раз.');
@@ -702,7 +702,7 @@ async function submitForm(e){
         const box=document.getElementById(id);
         if(box){box.style.display='block';f.style.display='none';break}
       }
-      if(btn){btn.textContent='Надіслано ✓';btn.disabled=false}
+      if(btn){btn.textContent='Ваша заявка прийнята! Скоро зв\'яжемося або зателефонуємо ✓';btn.disabled=false}
     }else{
       if(btn){btn.textContent='Помилка — спробуйте ще раз';btn.disabled=false}
       else alert('Помилка відправки. Спробуйте ще раз.');
